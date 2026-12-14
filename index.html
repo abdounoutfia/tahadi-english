@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Master 200 | تحدي الجمل الإنجليزية التفاعلي</title>
+  
+  <!-- Google Fonts: Cairo for Arabic, Plus Jakarta Sans & Poppins for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            en: ['Plus Jakarta Sans', 'Poppins', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0b1120',
+            indigoDeep: '#1e1b4b',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base & Background */
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 45%, #0b1120 100%);
+      min-height: 100vh;
+      color: #f8fafc;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ambient Glowing Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #4f46e5;
+      top: -80px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #06b6d4;
+      bottom: -80px;
+      right: -80px;
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: #10b981;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.16;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -25px) scale(1.1); }
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-pill {
+      background: rgba(30, 41, 59, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Blank Slot Styling */
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 110px;
+      padding: 2px 14px;
+      margin: 0 6px;
+      border-bottom: 3px dashed #38bdf8;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      color: #38bdf8;
+      font-weight: 700;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      vertical-align: baseline;
+    }
+
+    .blank-slot.filled {
+      border-bottom: 3px solid #10b981;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
+      transform: scale(1.06);
+      animation: popFill 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popFill {
+      0% { transform: scale(0.75); opacity: 0.4; }
+      60% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    /* Choice Buttons */
+    .choice-btn {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: rgba(51, 65, 85, 0.85);
+      border-color: rgba(99, 102, 241, 0.65);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.3);
+    }
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .choice-btn.correct {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.35));
+      border-color: #10b981;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+      color: #ecfdf5;
+    }
+
+    .choice-btn.wrong {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(185, 28, 28, 0.35));
+      border-color: #ef4444;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+      color: #fef2f2;
+      animation: shakeX 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes shakeX {
+      10%, 90% { transform: translateX(-4px); }
+      20%, 80% { transform: translateX(6px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
+    }
+
+    /* Card Transition */
+    .card-enter {
+      animation: fadeSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-6 selection:bg-indigo-500/40">
+
+  <!-- Ambient Background Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col gap-4">
+
+    <!-- Header & Brand -->
+    <header class="flex flex-wrap items-center justify-between gap-3 px-1">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/30 font-en font-extrabold text-white text-lg">
+          EN
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">
+            تحدي الإنجليزية <span class="text-cyan-400 font-en">200</span>
+          </h1>
+          <p class="text-xs text-slate-400">أكمل الجملة باختيار الكلمة الصحيحة</p>
+        </div>
+      </div>
+
+      <!-- Toolbar Buttons -->
+      <div class="flex items-center gap-2">
+        <button id="btnSound" title="تفعيل/كتم الصوت" class="glass-pill p-2.5 rounded-xl text-slate-200 hover:text-cyan-300 hover:border-cyan-400/40 transition flex items-center gap-1.5 text-xs font-semibold">
+          <span id="iconSound">🔊</span>
+          <span class="hidden sm:inline">الصوت</span>
+        </button>
+        <button id="btnTranslate" title="إظهار/إخفاء الترجمة العربية" class="glass-pill p-2.5 rounded-xl text-cyan-300 border-cyan-400/40 hover:bg-slate-800/80 transition flex items-center gap-1.5 text-xs font-semibold">
+          <span>🌐</span>
+          <span class="hidden sm:inline">الترجمة</span>
+        </button>
+        <button id="btnShuffle" title="ترتيب عشوائي" class="glass-pill p-2.5 rounded-xl text-slate-200 hover:text-indigo-300 hover:border-indigo-400/40 transition flex items-center gap-1.5 text-xs font-semibold">
+          <span>🔀</span>
+          <span class="hidden sm:inline">عشوائي</span>
+        </button>
+        <button id="btnRestart" title="إعادة البدء" class="glass-pill p-2.5 rounded-xl text-slate-200 hover:text-rose-300 hover:border-rose-400/40 transition flex items-center gap-1.5 text-xs font-semibold">
+          <span>🔄</span>
+          <span class="hidden sm:inline">إعادة</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Stats Pills -->
+    <section class="grid grid-cols-3 gap-2.5 sm:gap-3">
+      <div class="glass-pill rounded-2xl p-3 flex flex-col items-center justify-center text-center">
+        <span class="text-[11px] sm:text-xs text-slate-400 font-semibold">النقاط</span>
+        <span id="statScore" class="text-lg sm:text-xl font-extrabold font-en text-emerald-400 mt-0.5">0</span>
+      </div>
+      <div class="glass-pill rounded-2xl p-3 flex flex-col items-center justify-center text-center">
+        <span class="text-[11px] sm:text-xs text-slate-400 font-semibold">السلسلة 🔥</span>
+        <span id="statStreak" class="text-lg sm:text-xl font-extrabold font-en text-amber-400 mt-0.5">0</span>
+      </div>
+      <div class="glass-pill rounded-2xl p-3 flex flex-col items-center justify-center text-center">
+        <span class="text-[11px] sm:text-xs text-slate-400 font-semibold">الدقة</span>
+        <span id="statAccuracy" class="text-lg sm:text-xl font-extrabold font-en text-cyan-400 mt-0.5">100%</span>
+      </div>
+    </section>
+
+    <!-- Progress Bar -->
+    <section class="glass-pill rounded-2xl px-4 py-3 flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+        <span class="text-slate-300">التقدم في التحدي</span>
+        <span id="progressCounter" class="font-en text-cyan-300 font-bold">1 / 200</span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden p-0.5">
+        <div id="progressBar" class="h-full rounded-full bg-gradient-to-l from-emerald-400 via-cyan-400 to-indigo-500 transition-all duration-500 ease-out" style="width: 0.5%"></div>
+      </div>
+    </section>
+
+    <!-- Main Quiz Card -->
+    <section id="quizCard" class="glass-card rounded-3xl p-5 sm:p-8 flex flex-col gap-6 relative overflow-hidden">
+      
+      <!-- Top Row: Category Badge & Question Number -->
+      <div class="flex items-center justify-between gap-2">
+        <span id="categoryBadge" class="px-3.5 py-1 rounded-full text-xs font-en font-bold tracking-wide bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+          Daily Life
+        </span>
+        <span class="text-xs text-slate-400 font-semibold hidden sm:inline">
+          اختصار لوحة المفاتيح: <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-en">1</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-en">2</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-en">3</kbd>
+        </span>
+      </div>
+
+      <!-- English Sentence Display -->
+      <div id="sentenceContainer" class="py-3 sm:py-5 text-center" dir="ltr">
+        <p id="sentenceText" class="font-en text-2xl sm:text-3xl font-bold leading-relaxed text-white tracking-tight">
+          <!-- Sentence injected dynamically -->
+        </p>
+      </div>
+
+      <!-- Arabic Translation Box -->
+      <div id="translationBox" class="rounded-2xl bg-slate-900/60 border border-slate-700/60 px-4 py-3 text-center transition-all duration-300">
+        <p id="arabicText" class="text-sm sm:text-base text-slate-300 font-semibold leading-relaxed">
+          <!-- Arabic translation injected dynamically -->
+        </p>
+      </div>
+
+      <!-- Feedback Toast Banner -->
+      <div id="feedbackBanner" class="min-h-[44px] flex items-center justify-center">
+        <div id="feedbackToast" class="toast-msg opacity-0 scale-95 pointer-events-none px-5 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 shadow-lg">
+          <!-- Feedback text -->
+        </div>
+      </div>
+
+      <!-- 3 Choice Buttons -->
+      <div id="choicesContainer" class="grid grid-cols-1 gap-3.5" dir="ltr">
+        <!-- Buttons injected dynamically -->
+      </div>
+    </section>
+
+    <!-- Completion Screen (Hidden by default) -->
+    <section id="completionScreen" class="hidden glass-card rounded-3xl p-8 text-center flex-col items-center gap-6 card-enter">
+      <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-4xl shadow-xl shadow-emerald-500/30">
+        🏆
+      </div>
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">مبروك! أكملت جميع الجمل الـ 200</h2>
+        <p class="text-slate-300 mt-2 text-sm sm:text-base">أداء رائع جداً في تحدي اللغة الإنجليزية!</p>
+      </div>
+      <div class="grid grid-cols-3 gap-3 w-full max-w-md">
+        <div class="glass-pill rounded-2xl p-4">
+          <div class="text-xs text-slate-400">النقاط النهائية</div>
+          <div id="finalScore" class="text-2xl font-extrabold font-en text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="glass-pill rounded-2xl p-4">
+          <div class="text-xs text-slate-400">أعلى سلسلة 🔥</div>
+          <div id="finalBestStreak" class="text-2xl font-extrabold font-en text-amber-400 mt-1">0</div>
+        </div>
+        <div class="glass-pill rounded-2xl p-4">
+          <div class="text-xs text-slate-400">نسبة الدقة</div>
+          <div id="finalAccuracy" class="text-2xl font-extrabold font-en text-cyan-400 mt-1">100%</div>
+        </div>
+      </div>
+      <button id="btnPlayAgain" class="mt-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 text-white font-bold text-base shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95 transition">
+        العب مرة أخرى 🚀
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 py-1">
+      صُمم بعناية لتعلم الإنجليزية والبثوث التفاعلية • 200 جملة متكاملة
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. COMPLETE DATASET: 200 DISTINCT ENGLISH FILL-IN-THE-BLANK SENTENCES
+     * Format: [sentence, [opt1, opt2, opt3], answer, arabicTranslation, category]
+     * =========================================================================
+     */
+    const RAW_QUESTIONS = [
+      // --- DAILY LIFE (1 - 30) ---
+      ["I always ___ a cup of coffee in the morning.", ["drink", "eat", "sleep"], "drink", "أشرب دائماً فنجاناً من القهوة في الصباح.", "Daily Life"],
+      ["She ___ to work by bus every day.", ["goes", "go", "going"], "goes", "هي تذهب إلى العمل بالحافلة كل يوم.", "Daily Life"],
+      ["Please ___ the door when you leave the room.", ["close", "listen", "cook"], "close", "من فضلك أغلق الباب عندما تغادر الغرفة.", "Daily Life"],
+      ["We usually have ___ at seven o'clock in the evening.", ["dinner", "breakfast", "morning"], "dinner", "نتناول العشاء عادةً في الساعة السابعة مساءً.", "Daily Life"],
+      ["Can you ___ me the salt, please?", ["pass", "run", "jump"], "pass", "هل يمكنك تمرير الملح لي من فضلك؟", "Daily Life"],
+      ["He forgot to ___ his phone last night.", ["charge", "wash", "drive"], "charge", "نسي أن يشحن هاتفه الليلة الماضية.", "Daily Life"],
+      ["I need to buy some fresh ___ from the supermarket.", ["vegetables", "chairs", "shoes"], "vegetables", "أحتاج إلى شراء بعض الخضروات الطازجة من السوبرماركت.", "Daily Life"],
+      ["Don't forget to ___ your teeth before bed.", ["brush", "paint", "cut"], "brush", "لا تنسَ تنظيف أسنانك بالفرشاة قبل النوم.", "Daily Life"],
+      ["It is very cold today, so wear your ___.", ["jacket", "glasses", "ring"], "jacket", "الجو بارد جداً اليوم، لذا ارتدِ سترتك.", "Daily Life"],
+      ["They are ___ a funny movie in the living room.", ["watching", "listening", "reading"], "watching", "إنهم يشاهدون فيلماً مضحكاً في غرفة المعيشة.", "Daily Life"],
+      ["My mother ___ delicious pasta on Sundays.", ["cooks", "drives", "flies"], "cooks", "تطبخ أمي معكرونة لذيذة أيام الأحد.", "Daily Life"],
+      ["I set my ___ for six o'clock every morning.", ["alarm", "pillow", "mirror"], "alarm", "أضبط المنبه على الساعة السادسة كل صباح.", "Daily Life"],
+      ["Could you turn ___ the lights? It is getting dark.", ["on", "under", "between"], "on", "هل يمكنك تشغيل الأضواء؟ الجو يصبح مظلماً.", "Daily Life"],
+      ["She likes to ___ a book before falling asleep.", ["read", "swim", "climb"], "read", "تحب قراءة كتاب قبل أن تغفو.", "Daily Life"],
+      ["We need to ___ the house before our guests arrive.", ["clean", "break", "hide"], "clean", "نحتاج إلى تنظيف المنزل قبل وصول ضيوفنا.", "Daily Life"],
+      ["He takes a warm ___ after exercising at the gym.", ["shower", "ticket", "pocket"], "shower", "يأخذ حماماً دافئاً بعد التمرين في النادي الرياضي.", "Daily Life"],
+      ["I lost my house ___ and couldn't get inside.", ["keys", "clouds", "songs"], "keys", "فقدت مفاتيح منزلي ولم أستطع الدخول.", "Daily Life"],
+      ["Let's go for a ___ in the park this afternoon.", ["walk", "desk", "spoon"], "walk", "لنذهب في نزهة مشياً في الحديقة بعد ظهر اليوم.", "Daily Life"],
+      ["She ___ her hair and got ready for school.", ["combed", "baked", "borrowed"], "combed", "مشّطت شعرها واستعدت للمدرسة.", "Daily Life"],
+      ["Please ___ your shoes off at the entrance.", ["take", "make", "give"], "take", "من فضلك اخلع حذاءك عند المدخل.", "Daily Life"],
+      ["I am feeling very ___ today because I slept well.", ["energetic", "broken", "empty"], "energetic", "أشعر بنشاط كبير اليوم لأنني نمت جيداً.", "Daily Life"],
+      ["He poured cold ___ into the glass.", ["water", "bread", "paper"], "water", "سكب ماءً بارداً في الكأس.", "Daily Life"],
+      ["We always ___ our grandparents on the weekend.", ["visit", "build", "catch"], "visit", "نزور أجدادنا دائماً في عطلة نهاية الأسبوع.", "Daily Life"],
+      ["Turn ___ the volume, the music is too loud!", ["down", "into", "across"], "down", "اخفض الصوت، الموسيقى عالية جداً!", "Daily Life"],
+      ["She put the groceries in the ___.", ["fridge", "ceiling", "wallet"], "fridge", "وضعت البقالة في الثلاجة.", "Daily Life"],
+      ["I have to do the ___ because I have no clean shirts.", ["laundry", "traffic", "weather"], "laundry", "يجب أن أغسل الملابس لأنه ليس لدي قمصان نظيفة.", "Daily Life"],
+      ["The baby is ___ peacefully in the crib.", ["sleeping", "driving", "typing"], "sleeping", "الطفل نائم بسلام في سريره.", "Daily Life"],
+      ["He looked in the ___ to fix his tie.", ["mirror", "carpet", "window"], "mirror", "نظر في المرآة ليعدل ربطة عنقه.", "Daily Life"],
+      ["Can I ___ your umbrella? It is raining outside.", ["borrow", "invent", "whisper"], "borrow", "هل يمكنني استعارة مظلتك؟ إنها تمطر في الخارج.", "Daily Life"],
+      ["We sat around the ___ and talked for hours.", ["table", "roof", "bridge"], "table", "جلسنا حول الطاولة وتحدثنا لساعات.", "Daily Life"],
+
+      // --- GRAMMAR & TENSES (31 - 65) ---
+      ["She ___ English for five years.", ["has studied", "studying", "have study"], "has studied", "لقد درست اللغة الإنجليزية لمدة خمس سنوات.", "Grammar"],
+      ["If it ___ tomorrow, we will stay at home.", ["rains", "rained", "raining"], "rains", "إذا أمطرت غداً، فسنبقى في المنزل.", "Grammar"],
+      ["They ___ to Paris last summer.", ["went", "go", "gone"], "went", "ذهبوا إلى باريس الصيف الماضي.", "Grammar"],
+      ["This book is ___ than the one I read yesterday.", ["more interesting", "most interesting", "interestinger"], "more interesting", "هذا الكتاب أكثر تشويقاً من الكتاب الذي قرأته أمس.", "Grammar"],
+      ["I ___ my homework when you called me.", ["was doing", "am doing", "did"], "was doing", "كنت أؤدي واجبي المنزلي عندما اتصلت بي.", "Grammar"],
+      ["Neither Ali ___ Sara was at the party.", ["nor", "or", "and"], "nor", "لم يكن لا علي ولا سارة في الحفلة.", "Grammar"],
+      ["You ___ wear a seatbelt while driving.", ["must", "might", "could"], "must", "يجب عليك ارتداء حزام الأمان أثناء القيادة.", "Grammar"],
+      ["The letter ___ by the postman this morning.", ["was delivered", "delivered", "is deliver"], "was delivered", "تم تسليم الرسالة بواسطة ساعي البريد هذا الصباح.", "Grammar"],
+      ["I haven't seen him ___ Monday.", ["since", "for", "during"], "since", "لم أره منذ يوم الاثنين.", "Grammar"],
+      ["She is the ___ student in our entire class.", ["smartest", "smarter", "smart"], "smartest", "إنها أذكى طالبة في فصلنا بأكمله.", "Grammar"],
+      ["If I ___ you, I would accept the job offer.", ["were", "am", "be"], "were", "لو كنت مكانك، لقبلت عرض العمل.", "Grammar"],
+      ["There aren't ___ apples left in the basket.", ["any", "some", "much"], "any", "لم يتبقَّ أي تفاح في السلة.", "Grammar"],
+      ["He asked me where I ___ from.", ["came", "come", "coming"], "came", "سألني من أين أتيت.", "Grammar"],
+      ["We ___ living in this city since 2018.", ["have been", "are", "were"], "have been", "نحن نعيش في هذه المدينة منذ عام 2018.", "Grammar"],
+      ["She enjoys ___ to classical music.", ["listening", "to listen", "listen"], "listening", "تستمتع بالاستماع إلى الموسيقى الكلاسيكية.", "Grammar"],
+      ["By the time we arrived, the movie ___ already started.", ["had", "has", "was"], "had", "بحلول الوقت الذي وصلنا فيه، كان الفيلم قد بدأ بالفعل.", "Grammar"],
+      ["How ___ sugar do you want in your tea?", ["much", "many", "few"], "much", "كم مقدار السكر الذي تريده في الشاي؟", "Grammar"],
+      ["The man ___ lives next door is a doctor.", ["who", "which", "whose"], "who", "الرجل الذي يعيش في المنزل المجاور طبيب.", "Grammar"],
+      ["I promise I ___ call you as soon as I arrive.", ["will", "would", "did"], "will", "أعدك أنني سأتصل بك فور وصولي.", "Grammar"],
+      ["She decided ___ a new language this year.", ["to learn", "learning", "learn"], "to learn", "قررت أن تتعلم لغة جديدة هذا العام.", "Grammar"],
+      ["He is used to ___ up early every day.", ["waking", "wake", "woke"], "waking", "هو معتاد على الاستيقاظ مبكراً كل يوم.", "Grammar"],
+      ["Although it was raining, we still ___ out.", ["went", "go", "going"], "went", "على الرغم من أنها كانت تمطر، إلا أننا خرجنا.", "Grammar"],
+      ["This is the house ___ I grew up.", ["where", "who", "whom"], "where", "هذا هو المنزل الذي نشأت فيه.", "Grammar"],
+      ["You don't ___ to pay for the ticket; it is free.", ["have", "must", "should"], "have", "ليس عليك دفع ثمن التذكرة؛ إنها مجانية.", "Grammar"],
+      ["She speaks French very ___.", ["fluently", "fluent", "fluency"], "fluently", "تتحدث الفرنسية بطلاقة شديدة.", "Grammar"],
+      ["I wish I ___ how to play the piano.", ["knew", "know", "knowing"], "knew", "أتمنى لو كنت أعرف كيف أعزف على البيانو.", "Grammar"],
+      ["The cake smells ___!", ["delicious", "deliciously", "delight"], "delicious", "رائحة الكعكة لذيذة!", "Grammar"],
+      ["He ___ have forgotten about the meeting.", ["might", "can", "ought"], "might", "ربما يكون قد نسي أمر الاجتماع.", "Grammar"],
+      ["Everyone ___ excited about the upcoming holiday.", ["is", "are", "were"], "is", "الجميع متحمس للعطلة القادمة.", "Grammar"],
+      ["I would rather ___ at home tonight.", ["stay", "to stay", "staying"], "stay", "أفضل البقاء في المنزل الليلة.", "Grammar"],
+      ["Look at those dark clouds! It ___ to rain.", ["is going", "will", "goes"], "is going", "انظر إلى تلك السحب الداكنة! إنها على وشك أن تمطر.", "Grammar"],
+      ["She made her son ___ his room.", ["clean", "to clean", "cleaning"], "clean", "جعلت ابنها ينظف غرفته.", "Grammar"],
+      ["Hardly ___ I sat down when the phone rang.", ["had", "have", "was"], "had", "بالكاد جلست حتى رن الهاتف.", "Grammar"],
+      ["The news ___ very surprising to all of us.", ["was", "were", "are"], "was", "كانت الأخبار مفاجئة جداً لنا جميعاً.", "Grammar"],
+      ["He is not only smart ___ also very kind.", ["but", "and", "so"], "but", "هو ليس ذكياً فحسب، بل لطيف جداً أيضاً.", "Grammar"],
+
+      // --- PREPOSITIONS (66 - 90) ---
+      ["The meeting will start ___ 9:00 AM sharp.", ["at", "in", "on"], "at", "سيبدأ الاجتماع في الساعة التاسعة صباحاً تماماً.", "Prepositions"],
+      ["My birthday is ___ October.", ["in", "on", "at"], "in", "عيد ميلادي في شهر أكتوبر.", "Prepositions"],
+      ["We have an important exam ___ Monday.", ["on", "in", "at"], "on", "لدينا امتحان مهم يوم الاثنين.", "Prepositions"],
+      ["She is very good ___ solving math problems.", ["at", "in", "for"], "at", "هي جيدة جداً في حل المسائل الرياضية.", "Prepositions"],
+      ["I am really looking forward ___ meeting you.", ["to", "for", "with"], "to", "أتطلع حقاً لمقابلتك.", "Prepositions"],
+      ["The cat is hiding ___ the sofa.", ["under", "between", "through"], "under", "القطة تختبئ تحت الأريكة.", "Prepositions"],
+      ["He apologized ___ being late to the dinner.", ["for", "about", "of"], "for", "اعتذر عن تأخره على العشاء.", "Prepositions"],
+      ["Are you interested ___ learning graphic design?", ["in", "on", "at"], "in", "هل أنت مهتم بتعلم التصميم الجرافيكي؟", "Prepositions"],
+      ["She is afraid ___ spiders and snakes.", ["of", "from", "with"], "of", "إنها تخاف من العناكب والثعابين.", "Prepositions"],
+      ["The plane flew ___ the white clouds.", ["above", "under", "into"], "above", "حلقت الطائرة فوق السحب البيضاء.", "Prepositions"],
+      ["Please divide the cake ___ the four children.", ["among", "between", "through"], "among", "من فضلك قسّم الكعكة بين الأطفال الأربعة.", "Prepositions"],
+      ["He depends ___ his parents for financial support.", ["on", "in", "at"], "on", "يعتمد على والديه في الدعم المالي.", "Prepositions"],
+      ["We walked ___ the bridge to reach the island.", ["across", "inside", "during"], "across", "مشينا عبر الجسر للوصول إلى الجزيرة.", "Prepositions"],
+      ["She is married ___ a famous architect.", ["to", "with", "for"], "to", "هي متزوجة من مهندس معماري مشهور.", "Prepositions"],
+      ["I am proud ___ what you have achieved.", ["of", "in", "on"], "of", "أنا فخور بما حققته.", "Prepositions"],
+      ["The train goes ___ a long dark tunnel.", ["through", "over", "beside"], "through", "يمر القطار عبر نفق طويل ومظلم.", "Prepositions"],
+      ["He is famous ___ his inspiring speeches.", ["for", "of", "with"], "for", "هو مشهور بخطاباته الملهمة.", "Prepositions"],
+      ["Don't worry ___ the small details.", ["about", "for", "on"], "about", "لا تقلق بشأن التفاصيل الصغيرة.", "Prepositions"],
+      ["The library is located ___ the bank and the café.", ["between", "among", "under"], "between", "تقع المكتبة بين البنك والمقهى.", "Prepositions"],
+      ["She insisted ___ paying for our lunch.", ["on", "in", "at"], "on", "أصرت على دفع ثمن غدائنا.", "Prepositions"],
+      ["I agree ___ you on this important point.", ["with", "to", "for"], "with", "أتفق معك في هذه النقطة المهمة.", "Prepositions"],
+      ["He succeeded ___ passing the driving test.", ["in", "on", "at"], "in", "نجح في اجتياز اختبار القيادة.", "Prepositions"],
+      ["The keys fell ___ my pocket while I was running.", ["out of", "into", "onto"], "out of", "سقطت المفاتيح من جيبي أثناء الركض.", "Prepositions"],
+      ["This gift is ___ you, happy anniversary!", ["for", "by", "at"], "for", "هذه الهدية لك، ذكرى سنوية سعيدة!", "Prepositions"],
+      ["She graduated ___ university with top honors.", ["from", "of", "out"], "from", "تخرجت من الجامعة بمرتبة الشرف الأولى.", "Prepositions"],
+
+      // --- TRAVEL & PLACES (91 - 115) ---
+      ["Please show your ___ and boarding pass at the gate.", ["passport", "notebook", "receipt"], "passport", "من فضلك أظهر جواز سفرك وبطاقة الصعود عند البوابة.", "Travel"],
+      ["Our flight was ___ for two hours due to bad weather.", ["delayed", "cooked", "painted"], "delayed", "تأخرت رحلتنا لمدة ساعتين بسبب سوء الأحوال الجوية.", "Travel"],
+      ["We booked a double ___ at a hotel near the beach.", ["room", "street", "bridge"], "room", "حجزنا غرفة مزدوجة في فندق بالقرب من الشاطئ.", "Travel"],
+      ["Don't forget to pack your ___ before going to the airport.", ["luggage", "furniture", "traffic"], "luggage", "لا تنسَ حزم أمتعتك قبل الذهاب إلى المطار.", "Travel"],
+      ["Excuse me, how do I get to the nearest ___ station?", ["train", "ocean", "mountain"], "train", "عفواً، كيف أصل إلى أقرب محطة قطار؟", "Travel"],
+      ["The tourists took many ___ of the ancient castle.", ["photos", "meals", "pillows"], "photos", "التقط السياح العديد من الصور للقلعة القديمة.", "Travel"],
+      ["I would like to ___ a table for two tonight.", ["reserve", "repair", "recycle"], "reserve", "أود حجز طاولة لشخصين الليلة.", "Travel"],
+      ["The plane will ___ off in ten minutes.", ["take", "put", "give"], "take", "ستقلع الطائرة خلال عشر دقائق.", "Travel"],
+      ["We used a ___ to find our way around the new city.", ["map", "fork", "lamp"], "map", "استخدمنا خريطة لإيجاد طريقنا في المدينة الجديدة.", "Travel"],
+      ["You need to exchange your money into the local ___.", ["currency", "language", "weather"], "currency", "تحتاج إلى تحويل أموالك إلى العملة المحلية.", "Travel"],
+      ["The tour ___ explained the history of the museum.", ["guide", "chef", "pilot"], "guide", "شرح المرشد السياحي تاريخ المتحف.", "Travel"],
+      ["We bought some ___ to remember our trip to Morocco.", ["souvenirs", "invoices", "umbrellas"], "souvenirs", "اشترينا بعض الهدايا التذكارية لنتذكر رحلتنا إلى المغرب.", "Travel"],
+      ["Is this seat ___? May I sit here?", ["available", "heavy", "noisy"], "available", "هل هذا المقعد متاح؟ هل يمكنني الجلوس هنا؟", "Travel"],
+      ["The hotel offers free ___ breakfast for all guests.", ["buffet", "ticket", "garage"], "buffet", "يقدم الفندق بوفيه إفطار مجاني لجميع النزلاء.", "Travel"],
+      ["We went to the ___ to watch the sunset over the sea.", ["coast", "basement", "office"], "coast", "ذهبنا إلى الساحل لمشاهدة غروب الشمس فوق البحر.", "Travel"],
+      ["Please fasten your ___ during turbulence.", ["seatbelt", "shoelace", "necklace"], "seatbelt", "يرجى ربط حزام الأمان أثناء المطبات الهوائية.", "Travel"],
+      ["She loves exploring new ___ and meeting local people.", ["cultures", "machines", "reports"], "cultures", "تحب استكشاف ثقافات جديدة ومقابلة السكان المحليين.", "Travel"],
+      ["The flight attendant served us warm ___.", ["drinks", "bricks", "shoes"], "drinks", "قدمت لنا مضيفة الطيران مشروبات دافئة.", "Travel"],
+      ["We missed the last ___ and had to take a taxi.", ["bus", "plane", "ship"], "bus", "فاتتنا الحافلة الأخيرة واضطررنا لأخذ سيارة أجرة.", "Travel"],
+      ["The view from the top of the ___ was breathtaking.", ["mountain", "pocket", "drawer"], "mountain", "كان المنظر من قمة الجبل خلاباً.", "Travel"],
+      ["Make sure to check ___ at the hotel before noon.", ["out", "into", "across"], "out", "تأكد من تسجيل المغادرة من الفندق قبل الظهر.", "Travel"],
+      ["I prefer a ___ seat so I can look outside.", ["window", "aisle", "kitchen"], "window", "أفضل مقعداً بجانب النافذة حتى أتمكن من النظر للخارج.", "Travel"],
+      ["They went on a ___ across the Mediterranean Sea.", ["cruise", "meeting", "lecture"], "cruise", "ذهبوا في رحلة بحرية عبر البحر الأبيض المتوسط.", "Travel"],
+      ["Always keep your ___ safe when traveling abroad.", ["valuables", "groceries", "curtains"], "valuables", "حافظ دائماً على مقتنياتك الثمينة آمنة عند السفر للخارج.", "Travel"],
+      ["Our final ___ is Tokyo, Japan.", ["destination", "direction", "decoration"], "destination", "وجهتنا النهائية هي طوكيو، اليابان.", "Travel"],
+
+      // --- WORK & BUSINESS (116 - 140) ---
+      ["She has a job ___ at a tech company tomorrow.", ["interview", "vacation", "picnic"], "interview", "لديها مقابلة عمل في شركة تقنية غداً.", "Work"],
+      ["Please send me the monthly ___ by Friday afternoon.", ["report", "pillow", "sandwich"], "report", "من فضلك أرسل لي التقرير الشهري بحلول عصر الجمعة.", "Work"],
+      ["He was ___ to senior manager after three years.", ["promoted", "deleted", "borrowed"], "promoted", "تمت ترقيته إلى مدير أول بعد ثلاث سنوات.", "Work"],
+      ["We need to meet the ___ for this important project.", ["deadline", "airline", "headline"], "deadline", "نحتاج إلى الالتزام بالموعد النهائي لهذا المشروع المهم.", "Work"],
+      ["Good ___ is essential for a successful team.", ["communication", "pollution", "hesitation"], "communication", "التواصل الجيد ضروري لفريق ناجح.", "Work"],
+      ["She attached her ___ to the job application email.", ["resume", "menu", "recipe"], "resume", "أرفقت سيرتها الذاتية في بريد التقدم للوظيفة.", "Work"],
+      ["The company is looking to ___ five new developers.", ["hire", "bake", "paint"], "hire", "تبحث الشركة عن توظيف خمسة مطورين جدد.", "Work"],
+      ["Let's schedule a ___ to discuss our marketing strategy.", ["meeting", "concert", "flight"], "meeting", "لنحدد موعداً لاجتماع لمناقشة استراتيجية التسويق لدينا.", "Work"],
+      ["He earns a competitive ___ at his new job.", ["salary", "weather", "hobby"], "salary", "يتقاضى راتباً تنافسياً في وظيفته الجديدة.", "Work"],
+      ["Our main ___ is to increase customer satisfaction.", ["goal", "shoe", "cloud"], "goal", "هدفنا الرئيسي هو زيادة رضا العملاء.", "Work"],
+      ["She works ___ from home three days a week.", ["remotely", "loudly", "slowly"], "remotely", "تعمل عن بُعد من المنزل ثلاثة أيام في الأسبوع.", "Work"],
+      ["We signed a two-year ___ with the new supplier.", ["contract", "postcard", "ticket"], "contract", "وقعنا عقداً لمدة عامين مع المورد الجديد.", "Work"],
+      ["He gave an impressive ___ in front of the investors.", ["presentation", "celebration", "decoration"], "presentation", "قدم عرضاً تقديمياً مثيراً للإعجاب أمام المستثمرين.", "Work"],
+      ["Teamwork helps us solve complex ___ faster.", ["problems", "snacks", "blankets"], "problems", "يساعدنا العمل الجماعي على حل المشكلات المعقدة بشكل أسرع.", "Work"],
+      ["She has over ten years of ___ in digital marketing.", ["experience", "furniture", "luggage"], "experience", "لديها أكثر من عشر سنوات من الخبرة في التسويق الرقمي.", "Work"],
+      ["The manager ___ the team for their hard work.", ["praised", "ignored", "dropped"], "praised", "أشاد المدير بالفريق على عملهم الجاد.", "Work"],
+      ["We need to stay within our ___ for this event.", ["budget", "bucket", "blanket"], "budget", "نحتاج إلى البقاء ضمن ميزانيتنا لهذا الحدث.", "Work"],
+      ["He decided to ___ his own startup company.", ["launch", "catch", "fold"], "launch", "قرر إطلاق شركته الناشئة الخاصة.", "Work"],
+      ["Please ___ receipt of this email at your earliest convenience.", ["confirm", "confuse", "consume"], "confirm", "يرجى تأكيد استلام هذا البريد الإلكتروني في أقرب وقت ممكن.", "Work"],
+      ["Her strong ___ skills make her a great boss.", ["leadership", "friendship", "membership"], "leadership", "مهاراتها القيادية القوية تجعلها مديرة رائعة.", "Work"],
+      ["We are ___ with a design agency to refresh our brand.", ["collaborating", "competing", "complaining"], "collaborating", "نحن نتعاون مع وكالة تصميم لتجديد علامتنا التجارية.", "Work"],
+      ["He took a week of paid ___ to rest and recharge.", ["leave", "debt", "rent"], "leave", "أخذ أسبوعاً من الإجازة المدفوعة للراحة واستعادة النشاط.", "Work"],
+      ["Always double-check your ___ before submitting the form.", ["details", "curtains", "seasons"], "details", "تحقق دائماً من تفاصيلك مرتين قبل إرسال النموذج.", "Work"],
+      ["The client was very ___ with the final website design.", ["satisfied", "hungry", "sleepy"], "satisfied", "كان العميل راضياً جداً عن التصميم النهائي للموقع.", "Work"],
+      ["Time ___ is a key skill for every professional.", ["management", "amusement", "apartment"], "management", "إدارة الوقت مهارة أساسية لكل محترف.", "Work"],
+
+      // --- PHRASAL VERBS & VERBS (141 - 170) ---
+      ["Never ___ up on your dreams, no matter how hard it gets.", ["give", "take", "make"], "give", "لا تستسلم أبداً لأحلامك، مهما كانت الصعوبات.", "Verbs"],
+      ["Please ___ out this application form carefully.", ["fill", "fall", "feel"], "fill", "من فضلك املأ استمارة الطلب هذه بعناية.", "Verbs"],
+      ["We ___ out of milk, so I need to go to the store.", ["ran", "walked", "jumped"], "ran", "نفد منا الحليب، لذا أحتاج للذهاب إلى المتجر.", "Verbs"],
+      ["Can you ___ after my cat while I am on vacation?", ["look", "watch", "see"], "look", "هل يمكنك الاعتناء بقطتي أثناء وجودي في إجازة؟", "Verbs"],
+      ["They decided to ___ off the outdoor wedding due to rain.", ["call", "bring", "keep"], "call", "قرروا إلغاء حفل الزفاف الخارجي بسبب المطر.", "Verbs"],
+      ["I ___ into an old friend from high school at the mall.", ["ran", "flew", "swam"], "ran", "التقيت صدفة بصديق قديم من المدرسة الثانوية في المركز التجاري.", "Verbs"],
+      ["She ___ up a new hobby during the summer.", ["took", "gave", "put"], "took", "بدأت هواية جديدة خلال الصيف.", "Verbs"],
+      ["Don't ___ off until tomorrow what you can do today.", ["put", "set", "get"], "put", "لا تؤجل عمل اليوم إلى الغد.", "Verbs"],
+      ["Could you ___ up the meaning of this word in the dictionary?", ["look", "turn", "break"], "look", "هل يمكنك البحث عن معنى هذه الكلمة في القاموس؟", "Verbs"],
+      ["My car ___ down on the highway yesterday.", ["broke", "fell", "cut"], "broke", "تعطلت سيارتي على الطريق السريع أمس.", "Verbs"],
+      ["He ___ along very well with all his coworkers.", ["gets", "makes", "does"], "gets", "ينسجم جيداً جداً مع جميع زملائه في العمل.", "Verbs"],
+      ["Please ___ on while I transfer your call.", ["hold", "keep", "stand"], "hold", "يرجى الانتظار بينما أقوم بتحويل مكالمتك.", "Verbs"],
+      ["We need to ___ out a solution to this problem.", ["figure", "draw", "paint"], "figure", "نحتاج إلى إيجاد حل لهذه المشكلة.", "Verbs"],
+      ["She ___ up her mind to study medicine.", ["made", "did", "took"], "made", "حسمت أمرها لدراسة الطب.", "Verbs"],
+      ["The firemen managed to ___ out the fire quickly.", ["put", "take", "bring"], "put", "تمكن رجال الإطفاء من إخماد الحريق بسرعة.", "Verbs"],
+      ["I can't wait to ___ up with you over coffee!", ["catch", "throw", "drop"], "catch", "لا أطيق الانتظار للالتقاء بك وتبادل الأخبار على فنجان قهوة!", "Verbs"],
+      ["He ___ down the job offer because the commute was too long.", ["turned", "closed", "pushed"], "turned", "رفض عرض العمل لأن المسافة كانت طويلة جداً.", "Verbs"],
+      ["Let's ___ over the main points before the exam.", ["go", "do", "make"], "go", "لنراجع النقاط الرئيسية قبل الامتحان.", "Verbs"],
+      ["She ___ up in a small village by the sea.", ["grew", "rose", "stood"], "grew", "نشأت في قرية صغيرة بجانب البحر.", "Verbs"],
+      ["Please ___ back the book when you finish reading it.", ["bring", "take", "send"], "bring", "من فضلك أعد الكتاب عندما تنتهي من قراءته.", "Verbs"],
+      ["You should ___ down on sugar for better health.", ["cut", "break", "pull"], "cut", "يجب أن تقلل من السكر لصحة أفضل.", "Verbs"],
+      ["He ___ up with a brilliant idea for the app.", ["came", "went", "got"], "came", "جاء بفكرة رائعة للتطبيق.", "Verbs"],
+      ["We ___ out at the gym four times a week.", ["work", "play", "act"], "work", "نتمرن في النادي الرياضي أربع مرات في الأسبوع.", "Verbs"],
+      ["She ___ away her old clothes to charity.", ["gave", "took", "kept"], "gave", "تبرعت بملابسها القديمة للجمعيات الخيرية.", "Verbs"],
+      ["Watch ___! There is a car coming fast.", ["out", "in", "on"], "out", "انتبه! هناك سيارة قادمة بسرعة.", "Verbs"],
+      ["They ___ up after five years of dating.", ["broke", "made", "turned"], "broke", "انفصلا بعد خمس سنوات من المواعدة.", "Verbs"],
+      ["I need to ___ up my files to the cloud.", ["back", "front", "side"], "back", "أحتاج إلى عمل نسخة احتياطية لملفاتي على السحابة.", "Verbs"],
+      ["Calm ___ and take a deep breath.", ["down", "up", "over"], "down", "اهدأ وخذ نفساً عميقاً.", "Verbs"],
+      ["She ___ on her coat and stepped outside.", ["put", "took", "got"], "put", "ارتدت معطفها وخرجت.", "Verbs"],
+      ["Hurry ___ or we will miss the beginning of the show!", ["up", "down", "off"], "up", "أسرع وإلا سيفوتنا بداية العرض!", "Verbs"],
+
+      // --- IDIOMS & ADVANCED VOCABULARY (171 - 200) ---
+      ["Learning to ride a bike is a ___ of cake once you practice.", ["piece", "slice", "loaf"], "piece", "تعلم ركوب الدراجة سهل جداً بمجرد أن تتدرب.", "Idioms"],
+      ["Break a ___ in your performance tonight!", ["leg", "arm", "hand"], "leg", "حظاً موفقاً في عرضك الليلة!", "Idioms"],
+      ["It only happens ___ in a blue moon.", ["once", "twice", "three"], "once", "هذا يحدث نادراً جداً.", "Idioms"],
+      ["He hit the ___ on the head with his accurate analysis.", ["nail", "hammer", "wall"], "nail", "أصاب كبد الحقيقة بتحليله الدقيق.", "Idioms"],
+      ["Let's ___ the ice by introducing ourselves.", ["break", "melt", "freeze"], "break", "لنكسر الجليد بالتعريف عن أنفسنا.", "Idioms"],
+      ["She is feeling a bit under the ___ today.", ["weather", "water", "cloud"], "weather", "تشعر بتوعك خفيف اليوم.", "Idioms"],
+      ["Don't judge a ___ by its cover.", ["book", "box", "house"], "book", "لا تحكم على الكتاب من غلافه.", "Idioms"],
+      ["He decided to bite the ___ and face his fears.", ["bullet", "apple", "stone"], "bullet", "قرر أن يتحلى بالشجاعة ويواجه مخاوفه.", "Idioms"],
+      ["Actions speak louder than ___.", ["words", "songs", "dreams"], "words", "الأفعال أبلغ من الأقوال.", "Idioms"],
+      ["We are all in the same ___, so let's help each other.", ["boat", "car", "train"], "boat", "نحن جميعاً في نفس القارب، فلنساعد بعضنا البعض.", "Idioms"],
+      ["The new smartphone costs an arm and a ___.", ["leg", "foot", "finger"], "leg", "الهاتف الذكي الجديد باهظ الثمن جداً.", "Idioms"],
+      ["She spilled the ___ about the surprise party.", ["beans", "peas", "rice"], "beans", "أفشت السر حول الحفلة المفاجئة.", "Idioms"],
+      ["Better late than ___.", ["never", "always", "ever"], "never", "أن تصل متأخراً خير من ألا تصل أبداً.", "Idioms"],
+      ["He is burning the midnight ___ to finish his thesis.", ["oil", "gas", "wood"], "oil", "يسهر حتى وقت متأخر من الليل لإنهاء أطروحته.", "Idioms"],
+      ["Every cloud has a silver ___.", ["lining", "edge", "color"], "lining", "لكل محنة منحة (بعد العسر يسراً).", "Idioms"],
+      ["She has a ___ memory and remembers every detail.", ["remarkable", "invisible", "fragile"], "remarkable", "لديها ذاكرة رائعة وتتذكر كل تفصيل.", "Vocabulary"],
+      ["We must ___ our natural resources for future generations.", ["preserve", "destroy", "ignore"], "preserve", "يجب أن نحافظ على مواردنا الطبيعية للأجيال القادمة.", "Vocabulary"],
+      ["His explanation was so ___ that everyone understood immediately.", ["clear", "vague", "blurry"], "clear", "كان شرحه واضحاً جداً لدرجة أن الجميع فهم فوراً.", "Vocabulary"],
+      ["Regular exercise has a ___ impact on mental health.", ["positive", "harmful", "useless"], "positive", "لممارسة الرياضة بانتظام تأثير إيجابي على الصحة النفسية.", "Vocabulary"],
+      ["The scientist made a groundbreaking ___ in renewable energy.", ["discovery", "mistake", "excuse"], "discovery", "حقق العالم اكتشافاً رائداً في مجال الطاقة المتجددة.", "Vocabulary"],
+      ["Patience and ___ are the keys to mastering any skill.", ["persistence", "laziness", "doubt"], "persistence", "الصبر والمثابرة هما مفتاح إتقان أي مهارة.", "Vocabulary"],
+      ["The museum displays rare ___ from ancient civilizations.", ["artifacts", "gadgets", "groceries"], "artifacts", "يعرض المتحف قطعاً أثرية نادرة من الحضارات القديمة.", "Vocabulary"],
+      ["She remained ___ even during the most stressful moments.", ["calm", "panicked", "furious"], "calm", "بقيت هادئة حتى خلال أكثر اللحظات توتراً.", "Vocabulary"],
+      ["Reading widely helps ___ your vocabulary and imagination.", ["expand", "shrink", "limit"], "expand", "القراءة الواسعة تساعد على توسيع مفرداتك وخيالك.", "Vocabulary"],
+      ["He gave a ___ donation to build a local library.", ["generous", "selfish", "stingy"], "generous", "قدم تبرعاً سخياً لبناء مكتبة محلية.", "Vocabulary"],
+      ["The documentary was both educational and deeply ___.", ["inspiring", "boring", "tiring"], "inspiring", "كان الفيلم الوثائقي تعليمياً ومُلهماً للغاية.", "Vocabulary"],
+      ["We need a ___ solution that works in the long term.", ["sustainable", "temporary", "broken"], "sustainable", "نحتاج إلى حل مستدام يعمل على المدى الطويل.", "Vocabulary"],
+      ["Her ___ attitude brightened the entire office.", ["optimistic", "gloomy", "bitter"], "optimistic", "موقفها المتفائل أضاء المكتب بأكمله.", "Vocabulary"],
+      ["Technology has ___ transformed the way we communicate.", ["dramatically", "barely", "rarely"], "dramatically", "لقد غيّرت التكنولوجيا بشكل جذري الطريقة التي نتواصل بها.", "Vocabulary"],
+      ["Success is the sum of small efforts ___ day in and day out.", ["repeated", "forgotten", "avoided"], "repeated", "النجاح هو مجموع الجهود الصغيرة المتكررة يوماً بعد يوم.", "Vocabulary"]
+    ];
+
+    // Map raw compact dataset into structured objects
+    const ALL_QUESTIONS = RAW_QUESTIONS.map(([sentence, options, answer, ar, category], idx) => ({
+      id: idx + 1,
+      sentence,
+      options,
+      answer,
+      ar,
+      category
+    }));
+
+    /**
+     * =========================================================================
+     * 2. WEB AUDIO API SYNTHESIZER (NO EXTERNAL AUDIO FILES)
+     * =========================================================================
+     */
+    const SoundFX = (() => {
+      let ctx = null;
+      function getCtx() {
+        if (!ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) ctx = new AudioContext();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function playCorrect() {
+        const audio = getCtx();
+        if (!audio) return;
+        const now = audio.currentTime;
+        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 pleasant chime
+        notes.forEach((freq, i) => {
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          gain.gain.setValueAtTime(0.001, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.07 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.35);
+          osc.connect(gain);
+          gain.connect(audio.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.36);
+        });
+      }
+
+      function playWrong() {
+        const audio = getCtx();
+        if (!audio) return;
+        const now = audio.currentTime;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(125, now + 0.22);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.1, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+
+      return { playCorrect, playWrong };
+    })();
+
+    /**
+     * =========================================================================
+     * 3. SUBTLE CELEBRATORY CONFETTI SPARKLES (CANVAS)
+     * =========================================================================
+     */
+    const Confetti = (() => {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animating = false;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function burst(x = window.innerWidth / 2, y = window.innerHeight / 2.2) {
+        const colors = ['#34d399', '#38bdf8', '#818cf8', '#fbbf24', '#f472b6'];
+        for (let i = 0; i < 34; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 6;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.5,
+            size: 4 + Math.random() * 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.02 + Math.random() * 0.015,
+            rotation: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 10
+          });
+        }
+        if (!animating) {
+          animating = true;
+          requestAnimationFrame(loop);
+        }
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.18; // gravity
+          p.alpha -= p.decay;
+          p.rotation += p.rotSpeed;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        particles = particles.filter((p) => p.alpha > 0);
+        if (particles.length > 0) {
+          requestAnimationFrame(loop);
+        } else {
+          animating = false;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      return { burst };
+    })();
+
+    /**
+     * =========================================================================
+     * 4. APPLICATION STATE & DOM REFERENCES
+     * =========================================================================
+     */
+    const state = {
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      totalAttempts: 0,
+      correctAttempts: 0,
+      soundEnabled: true,
+      showTranslation: true,
+      isShuffled: false,
+      locked: false,
+      wrongClickedInCurrent: false
+    };
+
+    const els = {
+      quizCard: document.getElementById('quizCard'),
+      completionScreen: document.getElementById('completionScreen'),
+      categoryBadge: document.getElementById('categoryBadge'),
+      sentenceText: document.getElementById('sentenceText'),
+      translationBox: document.getElementById('translationBox'),
+      arabicText: document.getElementById('arabicText'),
+      choicesContainer: document.getElementById('choicesContainer'),
+      feedbackToast: document.getElementById('feedbackToast'),
+      progressCounter: document.getElementById('progressCounter'),
+      progressBar: document.getElementById('progressBar'),
+      statScore: document.getElementById('statScore'),
+      statStreak: document.getElementById('statStreak'),
+      statAccuracy: document.getElementById('statAccuracy'),
+      btnSound: document.getElementById('btnSound'),
+      iconSound: document.getElementById('iconSound'),
+      btnTranslate: document.getElementById('btnTranslate'),
+      btnShuffle: document.getElementById('btnShuffle'),
+      btnRestart: document.getElementById('btnRestart'),
+      btnPlayAgain: document.getElementById('btnPlayAgain'),
+      finalScore: document.getElementById('finalScore'),
+      finalBestStreak: document.getElementById('finalBestStreak'),
+      finalAccuracy: document.getElementById('finalAccuracy')
+    };
+
+    /**
+     * Utility: Fisher-Yates Shuffle
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Initialize or Restart Quiz
+     */
+    function initQuiz() {
+      state.questions = state.isShuffled ? shuffleArray(ALL_QUESTIONS) : [...ALL_QUESTIONS];
+      state.currentIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.totalAttempts = 0;
+      state.correctAttempts = 0;
+      state.locked = false;
+
+      els.completionScreen.classList.add('hidden');
+      els.completionScreen.classList.remove('flex');
+      els.quizCard.classList.remove('hidden');
+
+      updateStatsUI();
+      renderQuestion();
+    }
+
+    /**
+     * Render Current Question
+     */
+    function renderQuestion() {
+      if (state.currentIndex >= state.questions.length) {
+        showCompletionScreen();
+        return;
+      }
+
+      state.locked = false;
+      state.wrongClickedInCurrent = false;
+      const q = state.questions[state.currentIndex];
+
+      // Trigger subtle card entrance animation
+      els.quizCard.classList.remove('card-enter');
+      void els.quizCard.offsetWidth;
+      els.quizCard.classList.add('card-enter');
+
+      // Update Progress
+      const currentNum = state.currentIndex + 1;
+      const total = state.questions.length;
+      els.progressCounter.textContent = `${currentNum} / ${total}`;
+      els.progressBar.style.width = `${(currentNum / total) * 100}%`;
+
+      // Update Category & Translation
+      els.categoryBadge.textContent = q.category;
+      els.arabicText.textContent = q.ar;
+      els.translationBox.style.display = state.showTranslation ? 'block' : 'none';
+
+      // Build Sentence with Blank Slot
+      const parts = q.sentence.split('___');
+      els.sentenceText.innerHTML = `${parts[0]}<span id="blankSlot" class="blank-slot">_____</span>${parts[1] || ''}`;
+
+      // Reset Feedback Toast
+      hideFeedback();
+
+      // Shuffle the 3 options for each render so position varies naturally
+      const shuffledOptions = shuffleArray(q.options);
+      const labels = ['A', 'B', 'C'];
+      els.choicesContainer.innerHTML = '';
+
+      shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn w-full rounded-2xl px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-400/60';
+        btn.dataset.option = opt;
+        btn.dataset.key = String(idx + 1);
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <span class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 font-en font-extrabold text-sm flex items-center justify-center shrink-0">
+              ${labels[idx]}
+            </span>
+            <span class="font-en text-lg sm:text-xl font-bold text-slate-100">${opt}</span>
+          </div>
+          <span class="status-icon text-lg opacity-0 transition-opacity duration-200"></span>
+        `;
+
+        btn.addEventListener('click', () => handleChoice(btn, opt, q.answer));
+        els.choicesContainer.appendChild(btn);
+      });
+    }
+
+    /**
+     * Handle Choice Selection
+     */
+    function handleChoice(btn, selectedOption, correctAnswer) {
+      if (state.locked || btn.disabled) return;
+
+      state.totalAttempts++;
+
+      if (selectedOption === correctAnswer) {
+        // CORRECT ANSWER
+        state.locked = true;
+        state.correctAttempts++;
+
+        // Award points (10 base + streak bonus if first try)
+        if (!state.wrongClickedInCurrent) {
+          state.streak++;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+          state.score += 10 + Math.min(state.streak * 2, 20);
+        } else {
+          state.score += 5;
+        }
+
+        // Visual feedback on button
+        btn.classList.add('correct');
+        const icon = btn.querySelector('.status-icon');
+        if (icon) {
+          icon.textContent = '✅';
+          icon.classList.remove('opacity-0');
+        }
+
+        // Disable all buttons
+        Array.from(els.choicesContainer.children).forEach(b => (b.disabled = true));
+
+        // Fill the blank directly inside the sentence with glowing animation
+        const blankSlot = document.getElementById('blankSlot');
+        if (blankSlot) {
+          blankSlot.textContent = correctAnswer;
+          blankSlot.classList.add('filled');
+        }
+
+        // Show Arabic success toast
+        showFeedback('أحسنت! إجابة صحيحة ✅', 'success');
+
+        // Sound & Confetti
+        if (state.soundEnabled) SoundFX.playCorrect();
+        const rect = btn.getBoundingClientRect();
+        Confetti.burst(rect.left + rect.width / 2, rect.top);
+
+        updateStatsUI();
+
+        // Auto-advance smoothly after 1.3 seconds
+        setTimeout(() => {
+          state.currentIndex++;
+          renderQuestion();
+        }, 1300);
+
+      } else {
+        // WRONG ANSWER
+        state.wrongClickedInCurrent = true;
+        state.streak = 0;
+
+        // Shake & red highlight
+        btn.classList.remove('wrong');
+        void btn.offsetWidth;
+        btn.classList.add('wrong');
+        btn.disabled = true;
+
+        const icon = btn.querySelector('.status-icon');
+        if (icon) {
+          icon.textContent = '❌';
+          icon.classList.remove('opacity-0');
+        }
+
+        // Show Arabic error toast
+        showFeedback('إجابة خاطئة! حاول مرة أخرى ❌', 'error');
+
+        if (state.soundEnabled) SoundFX.playWrong();
+        updateStatsUI();
+      }
+    }
+
+    /**
+     * Feedback Toast Helpers
+     */
+    function showFeedback(message, type) {
+      els.feedbackToast.textContent = message;
+      els.feedbackToast.className = 'toast-msg px-5 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 shadow-lg opacity-100 scale-100';
+      if (type === 'success') {
+        els.feedbackToast.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border', 'border-emerald-400/40');
+      } else {
+        els.feedbackToast.classList.add('bg-rose-500/20', 'text-rose-300', 'border', 'border-rose-400/40');
+      }
+    }
+
+    function hideFeedback() {
+      els.feedbackToast.className = 'toast-msg opacity-0 scale-95 pointer-events-none px-5 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2';
+      els.feedbackToast.textContent = '';
+    }
+
+    /**
+     * Update Live Stats UI
+     */
+    function updateStatsUI() {
+      els.statScore.textContent = state.score;
+      els.statStreak.textContent = state.streak;
+      const accuracy = state.totalAttempts === 0
+        ? 100
+        : Math.round((state.correctAttempts / state.totalAttempts) * 100);
+      els.statAccuracy.textContent = `${accuracy}%`;
+    }
+
+    /**
+     * Show Completion Screen
+     */
+    function showCompletionScreen() {
+      els.quizCard.classList.add('hidden');
+      els.completionScreen.classList.remove('hidden');
+      els.completionScreen.classList.add('flex');
+
+      const accuracy = state.totalAttempts === 0
+        ? 100
+        : Math.round((state.correctAttempts / state.totalAttempts) * 100);
+
+      els.finalScore.textContent = state.score;
+      els.finalBestStreak.textContent = state.bestStreak;
+      els.finalAccuracy.textContent = `${accuracy}%`;
+
+      if (state.soundEnabled) SoundFX.playCorrect();
+      Confetti.burst(window.innerWidth * 0.3, window.innerHeight * 0.4);
+      Confetti.burst(window.innerWidth * 0.7, window.innerHeight * 0.4);
+    }
+
+    /**
+     * =========================================================================
+     * 5. EVENT LISTENERS (TOOLBAR + KEYBOARD 1, 2, 3)
+     * =========================================================================
+     */
+    els.btnSound.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      els.iconSound.textContent = state.soundEnabled ? '🔊' : '🔇';
+      els.btnSound.classList.toggle('opacity-60', !state.soundEnabled);
+    });
+
+    els.btnTranslate.addEventListener('click', () => {
+      state.showTranslation = !state.showTranslation;
+      els.translationBox.style.display = state.showTranslation ? 'block' : 'none';
+      els.btnTranslate.classList.toggle('text-cyan-300', state.showTranslation);
+      els.btnTranslate.classList.toggle('border-cyan-400/40', state.showTranslation);
+      els.btnTranslate.classList.toggle('text-slate-400', !state.showTranslation);
+    });
+
+    els.btnShuffle.addEventListener('click', () => {
+      state.isShuffled = !state.isShuffled;
+      els.btnShuffle.classList.toggle('text-indigo-300', state.isShuffled);
+      els.btnShuffle.classList.toggle('border-indigo-400/50', state.isShuffled);
+      initQuiz();
+    });
+
+    els.btnRestart.addEventListener('click', () => {
+      initQuiz();
+    });
+
+    els.btnPlayAgain.addEventListener('click', () => {
+      initQuiz();
+    });
+
+    // Keyboard shortcuts: 1, 2, 3 for fast control (ideal for live streaming!)
+    window.addEventListener('keydown', (e) => {
+      if (state.locked) return;
+      if (e.key === '1' || e.key === '2' || e.key === '3') {
+        const targetBtn = els.choicesContainer.querySelector(`button[data-key="${e.key}"]`);
+        if (targetBtn && !targetBtn.disabled) {
+          targetBtn.click();
+        }
+      }
+    });
+
+    // Start the app on load
+    window.addEventListener('DOMContentLoaded', initQuiz);
+  </script>
+</body>
+</html>
