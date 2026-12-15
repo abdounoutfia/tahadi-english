@@ -8,7 +8,8 @@
   <!-- Google Fonts: Cairo for Arabic, Plus Jakarta Sans & Poppins for English -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fo
+  3nts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -30,13 +31,20 @@
   </script>
 
   <style>
-    /* Base & Background */
-    body {
+    /* Base & Viewport Lock (Zero Scrolling for Chrome / TikTok Live) */
+    html, body {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      margin: 0;
+      padding: 8px;
+      box-sizing: border-box;
       font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 45%, #0b1120 100%);
-      min-height: 100vh;
+      background: radial-gradient(circle at top left, #131b36 0%, #0c1226 50%, #090d1a 100%);
       color: #f8fafc;
-      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -81,19 +89,47 @@
       100% { transform: translate(30px, -25px) scale(1.1); }
     }
 
-    /* Glassmorphism Card */
+    /* Vertical 9:16 Portrait Frame for Chrome Desktop & Mobile */
+    .portrait-frame {
+      position: relative;
+      z-index: 10;
+      width: min(100%, 420px);
+      height: 100%;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(5px, 1vh, 10px);
+      padding: clamp(10px, 1.5vh, 16px);
+      border-radius: 26px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.75), 0 0 35px rgba(79, 70, 229, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    /* Inner Glass Cards */
     .glass-card {
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .glass-pill {
       background: rgba(30, 41, 59, 0.65);
-      backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Glowing Prize Banner */
+    .prize-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(99, 102, 241, 0.25), rgba(6, 182, 212, 0.2));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.2);
+      color: #fef3c7;
+      font-size: clamp(0.72rem, 1.55vh, 0.85rem);
+      line-height: 1.35;
     }
 
     /* Blank Slot Styling */
@@ -101,12 +137,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 110px;
-      padding: 2px 14px;
-      margin: 0 6px;
-      border-bottom: 3px dashed #38bdf8;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.1);
+      min-width: 86px;
+      padding: 1px 10px;
+      margin: 0 4px;
+      border-bottom: 2.5px dashed #38bdf8;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
       color: #38bdf8;
       font-weight: 700;
       transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -114,47 +150,48 @@
     }
 
     .blank-slot.filled {
-      border-bottom: 3px solid #10b981;
-      background: rgba(16, 185, 129, 0.2);
+      border-bottom: 2.5px solid #10b981;
+      background: rgba(16, 185, 129, 0.22);
       color: #34d399;
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
-      transform: scale(1.06);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+      transform: scale(1.05);
       animation: popFill 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     @keyframes popFill {
       0% { transform: scale(0.75); opacity: 0.4; }
-      60% { transform: scale(1.12); opacity: 1; }
-      100% { transform: scale(1.06); opacity: 1; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1.05); opacity: 1; }
     }
 
-    /* Choice Buttons */
+    /* Compact Choice Buttons */
     .choice-btn {
-      background: rgba(30, 41, 59, 0.72);
+      background: rgba(30, 41, 59, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: clamp(8px, 1.35vh, 13px) 14px;
       transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .choice-btn:hover:not(:disabled) {
-      background: rgba(51, 65, 85, 0.85);
+      background: rgba(51, 65, 85, 0.9);
       border-color: rgba(99, 102, 241, 0.65);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.3);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -5px rgba(99, 102, 241, 0.3);
     }
     .choice-btn:active:not(:disabled) {
       transform: translateY(0) scale(0.985);
     }
 
     .choice-btn.correct {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.35));
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.38));
       border-color: #10b981;
-      box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
       color: #ecfdf5;
     }
 
     .choice-btn.wrong {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(185, 28, 28, 0.35));
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(185, 28, 28, 0.38));
       border-color: #ef4444;
-      box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
       color: #fef2f2;
       animation: shakeX 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
@@ -168,16 +205,16 @@
 
     /* Card Transition */
     .card-enter {
-      animation: fadeSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* Toast Notification */
     .toast-msg {
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     /* Confetti Canvas */
@@ -191,7 +228,7 @@
     }
   </style>
 </head>
-<body class="flex flex-col items-center justify-center p-3 sm:p-6 selection:bg-indigo-500/40">
+<body class="selection:bg-indigo-500/40">
 
   <!-- Ambient Background Orbs -->
   <div class="orb orb-1"></div>
@@ -201,143 +238,140 @@
   <!-- Confetti Canvas -->
   <canvas id="confettiCanvas"></canvas>
 
-  <!-- Main Container -->
-  <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col gap-4">
+  <!-- Main Vertical 9:16 Portrait Container -->
+  <main class="portrait-frame">
 
     <!-- Header & Brand -->
-    <header class="flex flex-wrap items-center justify-between gap-3 px-1">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/30 font-en font-extrabold text-white text-lg">
-          EN
-        </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">
-            تحدي الإنجليزية <span class="text-cyan-400 font-en">200</span>
-          </h1>
-          <p class="text-xs text-slate-400">أكمل الجملة باختيار الكلمة الصحيحة</p>
+    <header class="flex flex-col gap-2 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/30 font-en font-extrabold text-white text-sm shrink-0">
+            EN
+          </div>
+          <div>
+            <h1 class="font-extrabold tracking-tight text-white leading-tight" style="font-size: clamp(0.95rem, 2.1vh, 1.15rem);">
+              تحدي الإنجليزية <span class="text-cyan-400 font-en">200</span>
+            </h1>
+            <p class="text-cyan-200/85 font-semibold leading-tight mt-0.5" style="font-size: clamp(0.68rem, 1.4vh, 0.78rem);">
+              أكمل الجملة و زيد في المتابعين...
+            </p>
+          </div>
         </div>
       </div>
 
-      <!-- Toolbar Buttons -->
-      <div class="flex items-center gap-2">
-        <button id="btnSound" title="تفعيل/كتم الصوت" class="glass-pill p-2.5 rounded-xl text-slate-200 hover:text-cyan-300 hover:border-cyan-400/40 transition flex items-center gap-1.5 text-xs font-semibold">
+      <!-- Compact Toolbar Buttons -->
+      <div class="grid grid-cols-4 gap-1.5">
+        <button id="btnSound" title="تفعيل/كتم الصوت" class="glass-pill py-1.5 px-2 rounded-xl text-slate-200 hover:text-cyan-300 hover:border-cyan-400/40 transition flex items-center justify-center gap-1 text-[11px] font-bold">
           <span id="iconSound">🔊</span>
-          <span class="hidden sm:inline">الصوت</span>
+          <span>الصوت</span>
         </button>
-        <button id="btnTranslate" title="إظهار/إخفاء الترجمة العربية" class="glass-pill p-2.5 rounded-xl text-cyan-300 border-cyan-400/40 hover:bg-slate-800/80 transition flex items-center gap-1.5 text-xs font-semibold">
+        <button id="btnTranslate" title="إظهار/إخفاء الترجمة العربية" class="glass-pill py-1.5 px-2 rounded-xl text-cyan-300 border-cyan-400/40 hover:bg-slate-800/80 transition flex items-center justify-center gap-1 text-[11px] font-bold">
           <span>🌐</span>
-          <span class="hidden sm:inline">الترجمة</span>
+          <span>الترجمة</span>
         </button>
-        <button id="btnShuffle" title="ترتيب عشوائي" class="glass-pill p-2.5 rounded-xl text-slate-200 hover:text-indigo-300 hover:border-indigo-400/40 transition flex items-center gap-1.5 text-xs font-semibold">
+        <button id="btnShuffle" title="ترتيب عشوائي" class="glass-pill py-1.5 px-2 rounded-xl text-slate-200 hover:text-indigo-300 hover:border-indigo-400/40 transition flex items-center justify-center gap-1 text-[11px] font-bold">
           <span>🔀</span>
-          <span class="hidden sm:inline">عشوائي</span>
+          <span>عشوائي</span>
         </button>
-        <button id="btnRestart" title="إعادة البدء" class="glass-pill p-2.5 rounded-xl text-slate-200 hover:text-rose-300 hover:border-rose-400/40 transition flex items-center gap-1.5 text-xs font-semibold">
+        <button id="btnRestart" title="إعادة البدء" class="glass-pill py-1.5 px-2 rounded-xl text-slate-200 hover:text-rose-300 hover:border-rose-400/40 transition flex items-center justify-center gap-1 text-[11px] font-bold">
           <span>🔄</span>
-          <span class="hidden sm:inline">إعادة</span>
+          <span>إعادة</span>
         </button>
       </div>
     </header>
 
-    <!-- Live Stats Pills -->
-    <section class="grid grid-cols-3 gap-2.5 sm:gap-3">
-      <div class="glass-pill rounded-2xl p-3 flex flex-col items-center justify-center text-center">
-        <span class="text-[11px] sm:text-xs text-slate-400 font-semibold">النقاط</span>
-        <span id="statScore" class="text-lg sm:text-xl font-extrabold font-en text-emerald-400 mt-0.5">0</span>
+    <!-- Compact Live Stats Pills -->
+    <section class="grid grid-cols-3 gap-2 shrink-0">
+      <div class="glass-pill rounded-xl py-1.5 px-2 flex flex-col items-center justify-center text-center">
+        <span class="text-[10px] text-slate-400 font-semibold leading-none">النقاط</span>
+        <span id="statScore" class="font-extrabold font-en text-emerald-400 mt-1 leading-none" style="font-size: clamp(0.95rem, 2vh, 1.15rem);">0</span>
       </div>
-      <div class="glass-pill rounded-2xl p-3 flex flex-col items-center justify-center text-center">
-        <span class="text-[11px] sm:text-xs text-slate-400 font-semibold">السلسلة 🔥</span>
-        <span id="statStreak" class="text-lg sm:text-xl font-extrabold font-en text-amber-400 mt-0.5">0</span>
+      <div class="glass-pill rounded-xl py-1.5 px-2 flex flex-col items-center justify-center text-center">
+        <span class="text-[10px] text-slate-400 font-semibold leading-none">السلسلة 🔥</span>
+        <span id="statStreak" class="font-extrabold font-en text-amber-400 mt-1 leading-none" style="font-size: clamp(0.95rem, 2vh, 1.15rem);">0</span>
       </div>
-      <div class="glass-pill rounded-2xl p-3 flex flex-col items-center justify-center text-center">
-        <span class="text-[11px] sm:text-xs text-slate-400 font-semibold">الدقة</span>
-        <span id="statAccuracy" class="text-lg sm:text-xl font-extrabold font-en text-cyan-400 mt-0.5">100%</span>
+      <div class="glass-pill rounded-xl py-1.5 px-2 flex flex-col items-center justify-center text-center">
+        <span class="text-[10px] text-slate-400 font-semibold leading-none">الدقة</span>
+        <span id="statAccuracy" class="font-extrabold font-en text-cyan-400 mt-1 leading-none" style="font-size: clamp(0.95rem, 2vh, 1.15rem);">100%</span>
       </div>
     </section>
 
-    <!-- Progress Bar -->
-    <section class="glass-pill rounded-2xl px-4 py-3 flex flex-col gap-2">
-      <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+    <!-- Compact Progress Bar -->
+    <section class="glass-pill rounded-xl px-3 py-1.5 flex flex-col gap-1.5 shrink-0">
+      <div class="flex items-center justify-between text-[11px] font-semibold leading-none">
         <span class="text-slate-300">التقدم في التحدي</span>
         <span id="progressCounter" class="font-en text-cyan-300 font-bold">1 / 200</span>
       </div>
-      <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden p-0.5">
+      <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden p-0.5">
         <div id="progressBar" class="h-full rounded-full bg-gradient-to-l from-emerald-400 via-cyan-400 to-indigo-500 transition-all duration-500 ease-out" style="width: 0.5%"></div>
       </div>
     </section>
 
-    <!-- Main Quiz Card -->
-    <section id="quizCard" class="glass-card rounded-3xl p-5 sm:p-8 flex flex-col gap-6 relative overflow-hidden">
+    <!-- Main Quiz Card (Flex-1 to fit viewport with zero scroll) -->
+    <section id="quizCard" class="glass-card rounded-2xl p-3.5 flex-1 min-h-0 flex flex-col justify-between gap-2 relative overflow-hidden">
       
-      <!-- Top Row: Category Badge & Question Number -->
-      <div class="flex items-center justify-between gap-2">
-        <span id="categoryBadge" class="px-3.5 py-1 rounded-full text-xs font-en font-bold tracking-wide bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-          Daily Life
-        </span>
-        <span class="text-xs text-slate-400 font-semibold hidden sm:inline">
-          اختصار لوحة المفاتيح: <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-en">1</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-en">2</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 font-en">3</kbd>
-        </span>
+      <!-- Prominent Glowing Prize Banner (Replaces Category Badge & Keyboard Hint) -->
+      <div class="prize-banner w-full rounded-xl px-3 py-2 text-center font-bold shrink-0">
+        🏆 الفائز بأعلى معدل نقاط تتم متابعته من طرف المشاهدين
       </div>
 
       <!-- English Sentence Display -->
-      <div id="sentenceContainer" class="py-3 sm:py-5 text-center" dir="ltr">
-        <p id="sentenceText" class="font-en text-2xl sm:text-3xl font-bold leading-relaxed text-white tracking-tight">
-          <!-- Sentence injected dynamically -->
-        </p>
+      <div id="sentenceContainer" class="flex-1 flex flex-col items-center justify-center gap-2 min-h-0">
+        <div class="w-full text-center px-1" dir="ltr">
+          <p id="sentenceText" class="font-en font-bold text-white tracking-tight" style="font-size: clamp(1.05rem, 2.5vh, 1.4rem); line-height: 1.45;">
+            <!-- Sentence injected dynamically -->
+          </p>
+        </div>
+
+        <!-- Arabic Translation Box -->
+        <div id="translationBox" class="w-full rounded-xl bg-slate-900/65 border border-slate-700/60 px-3 py-2 text-center transition-all duration-300">
+          <p id="arabicText" class="text-slate-300 font-semibold leading-snug" style="font-size: clamp(0.76rem, 1.65vh, 0.9rem);">
+            <!-- Arabic translation injected dynamically -->
+          </p>
+        </div>
       </div>
 
-      <!-- Arabic Translation Box -->
-      <div id="translationBox" class="rounded-2xl bg-slate-900/60 border border-slate-700/60 px-4 py-3 text-center transition-all duration-300">
-        <p id="arabicText" class="text-sm sm:text-base text-slate-300 font-semibold leading-relaxed">
-          <!-- Arabic translation injected dynamically -->
-        </p>
-      </div>
-
-      <!-- Feedback Toast Banner -->
-      <div id="feedbackBanner" class="min-h-[44px] flex items-center justify-center">
-        <div id="feedbackToast" class="toast-msg opacity-0 scale-95 pointer-events-none px-5 py-2 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 shadow-lg">
+      <!-- Fixed-Height Feedback Toast Banner -->
+      <div id="feedbackBanner" class="flex items-center justify-center shrink-0" style="height: clamp(28px, 4.2vh, 36px);">
+        <div id="feedbackToast" class="toast-msg opacity-0 scale-95 pointer-events-none px-4 py-1 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg">
           <!-- Feedback text -->
         </div>
       </div>
 
-      <!-- 3 Choice Buttons -->
-      <div id="choicesContainer" class="grid grid-cols-1 gap-3.5" dir="ltr">
+      <!-- 3 Compact Choice Buttons -->
+      <div id="choicesContainer" class="grid grid-cols-1 shrink-0" style="gap: clamp(6px, 1vh, 10px);" dir="ltr">
         <!-- Buttons injected dynamically -->
       </div>
     </section>
 
     <!-- Completion Screen (Hidden by default) -->
-    <section id="completionScreen" class="hidden glass-card rounded-3xl p-8 text-center flex-col items-center gap-6 card-enter">
-      <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-4xl shadow-xl shadow-emerald-500/30">
+    <section id="completionScreen" class="hidden glass-card rounded-2xl p-5 flex-1 text-center flex-col items-center justify-center gap-4 card-enter">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-3xl shadow-xl shadow-emerald-500/30">
         🏆
       </div>
       <div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">مبروك! أكملت جميع الجمل الـ 200</h2>
-        <p class="text-slate-300 mt-2 text-sm sm:text-base">أداء رائع جداً في تحدي اللغة الإنجليزية!</p>
+        <h2 class="text-xl font-extrabold text-white">مبروك! أكملت جميع الجمل الـ 200</h2>
+        <p class="text-slate-300 mt-1 text-xs">أداء رائع جداً في تحدي اللغة الإنجليزية!</p>
       </div>
-      <div class="grid grid-cols-3 gap-3 w-full max-w-md">
-        <div class="glass-pill rounded-2xl p-4">
-          <div class="text-xs text-slate-400">النقاط النهائية</div>
-          <div id="finalScore" class="text-2xl font-extrabold font-en text-emerald-400 mt-1">0</div>
+      <div class="grid grid-cols-3 gap-2 w-full">
+        <div class="glass-pill rounded-xl p-2.5">
+          <div class="text-[10px] text-slate-400">النقاط</div>
+          <div id="finalScore" class="text-lg font-extrabold font-en text-emerald-400 mt-0.5">0</div>
         </div>
-        <div class="glass-pill rounded-2xl p-4">
-          <div class="text-xs text-slate-400">أعلى سلسلة 🔥</div>
-          <div id="finalBestStreak" class="text-2xl font-extrabold font-en text-amber-400 mt-1">0</div>
+        <div class="glass-pill rounded-xl p-2.5">
+          <div class="text-[10px] text-slate-400">أعلى سلسلة 🔥</div>
+          <div id="finalBestStreak" class="text-lg font-extrabold font-en text-amber-400 mt-0.5">0</div>
         </div>
-        <div class="glass-pill rounded-2xl p-4">
-          <div class="text-xs text-slate-400">نسبة الدقة</div>
-          <div id="finalAccuracy" class="text-2xl font-extrabold font-en text-cyan-400 mt-1">100%</div>
+        <div class="glass-pill rounded-xl p-2.5">
+          <div class="text-[10px] text-slate-400">الدقة</div>
+          <div id="finalAccuracy" class="text-lg font-extrabold font-en text-cyan-400 mt-0.5">100%</div>
         </div>
       </div>
-      <button id="btnPlayAgain" class="mt-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 text-white font-bold text-base shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95 transition">
+      <button id="btnPlayAgain" class="mt-1 px-7 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95 transition">
         العب مرة أخرى 🚀
       </button>
     </section>
 
-    <!-- Footer -->
-    <footer class="text-center text-xs text-slate-500 py-1">
-      صُمم بعناية لتعلم الإنجليزية والبثوث التفاعلية • 200 جملة متكاملة
-    </footer>
   </main>
 
   <script>
@@ -724,7 +758,6 @@
     const els = {
       quizCard: document.getElementById('quizCard'),
       completionScreen: document.getElementById('completionScreen'),
-      categoryBadge: document.getElementById('categoryBadge'),
       sentenceText: document.getElementById('sentenceText'),
       translationBox: document.getElementById('translationBox'),
       arabicText: document.getElementById('arabicText'),
@@ -803,8 +836,7 @@
       els.progressCounter.textContent = `${currentNum} / ${total}`;
       els.progressBar.style.width = `${(currentNum / total) * 100}%`;
 
-      // Update Category & Translation
-      els.categoryBadge.textContent = q.category;
+      // Update Translation
       els.arabicText.textContent = q.ar;
       els.translationBox.style.display = state.showTranslation ? 'block' : 'none';
 
@@ -823,18 +855,18 @@
       shuffledOptions.forEach((opt, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'choice-btn w-full rounded-2xl px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-400/60';
+        btn.className = 'choice-btn w-full rounded-xl flex items-center justify-between gap-3 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-400/60';
         btn.dataset.option = opt;
         btn.dataset.key = String(idx + 1);
 
         btn.innerHTML = `
-          <div class="flex items-center gap-3.5">
-            <span class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 font-en font-extrabold text-sm flex items-center justify-center shrink-0">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 font-en font-extrabold text-xs flex items-center justify-center shrink-0">
               ${labels[idx]}
             </span>
-            <span class="font-en text-lg sm:text-xl font-bold text-slate-100">${opt}</span>
+            <span class="font-en font-bold text-slate-100" style="font-size: clamp(0.92rem, 2vh, 1.12rem);">${opt}</span>
           </div>
-          <span class="status-icon text-lg opacity-0 transition-opacity duration-200"></span>
+          <span class="status-icon text-base opacity-0 transition-opacity duration-200"></span>
         `;
 
         btn.addEventListener('click', () => handleChoice(btn, opt, q.answer));
